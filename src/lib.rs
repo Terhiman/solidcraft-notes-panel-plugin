@@ -176,16 +176,23 @@ fn face_at(anchor: [f64; 3]) -> Result<Option<Json>, PluginError> {
     if let Some(h) = exact {
         return Ok(Some(json!({ "type": "face", "body": h["body"], "index": h["face"] })));
     }
-    // 2. A face of some body near the anchor (Measure's pick tolerance, a few mm): catches an
-    //    anchor in a hole's mouth or on an edge.
-    for body in body_names()? {
-        let item = json!({ "type": "face", "body": body, "point": anchor });
-        if call("select.set", json!({ "items": [item.clone()] })).is_ok() {
-            return Ok(Some(item));
+    // 2. Otherwise the nearest face met by a ray from the anchor along the axes and the
+    //    diagonals: catches an anchor in a hole's mouth, on an edge, or left in space when
+    //    the geometry under it changed (a shell, a cut). Only rays here: a command that
+    //    fails (select.set at a point with no face) fails the whole run, even when the
+    //    plugin carries on, so nothing below may fail for a missing face.
+    let mut dirs: Vec<[f64; 3]> = Vec::new();
+    for x in -1..=1 {
+        for y in -1..=1 {
+            for z in -1..=1 {
+                if (x, y, z) != (0, 0, 0) {
+                    let n = ((x * x + y * y + z * z) as f64).sqrt();
+                    dirs.push([x as f64 / n, y as f64 / n, z as f64 / n]);
+                }
+            }
         }
     }
-    // 3. Otherwise the nearest face met by a ray from the anchor along ±X, ±Y, ±Z.
-    let rays: Vec<Json> = DIRS.iter().map(|d| json!({ "origin": anchor, "dir": d })).collect();
+    let rays: Vec<Json> = dirs.iter().map(|d| json!({ "origin": anchor, "dir": d })).collect();
     let picked = call("view.pick", json!({ "rays": rays }))?;
     let nearest = picked["hits"]
         .as_array()

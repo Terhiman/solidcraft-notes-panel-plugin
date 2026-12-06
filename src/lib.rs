@@ -238,14 +238,15 @@ fn select_feature(anchor: [f64; 3]) -> Result<(), PluginError> {
 /// design opened again, another tab, or a newly installed build starts with
 /// nothing picked.
 fn selected() -> Option<i64> {
-    let saved = user_storage::get("selected").ok().flatten()?;
-    let (scope, id) = saved.rsplit_once('|')?;
-    (scope == selection_scope()).then(|| id.trim().parse().ok()).flatten()
+    // Stored as JSON (user storage only takes JSON): {"scope": "...", "note": 12}.
+    // Anything else, such as an older build's bare number, counts as nothing picked.
+    let saved: Json = serde_json::from_str(&user_storage::get("selected").ok().flatten()?).ok()?;
+    (saved["scope"].as_str()? == selection_scope()).then(|| saved["note"].as_i64()).flatten()
 }
 
 fn remember(id: Option<i64>) -> Result<(), PluginError> {
     match id {
-        Some(id) => user_storage::set("selected", &format!("{}|{id}", selection_scope())),
+        Some(id) => user_storage::set("selected", &json!({ "scope": selection_scope(), "note": id }).to_string()),
         None => user_storage::remove("selected").map(|_| ()),
     }
 }

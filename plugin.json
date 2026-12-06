@@ -25,7 +25,8 @@
         "input_schema": {
           "type": "object",
           "title": "Notes Manager",
-          "description": "Open the Notes panel"
+          "description": "Open the Notes panel",
+          "x-solidcraft-icon": "icons/notes.svg"
         }
       },
       {

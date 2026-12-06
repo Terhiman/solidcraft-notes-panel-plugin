@@ -2,6 +2,8 @@
 
 A docked **Notes** panel for [SolidCraft](https://github.com/tangency-labs/solidcraft) that lists every note in the open design and lets you show, hide, add, edit and delete them without hunting for them in the viewport.
 
+![The Notes panel docked in SolidCraft, listing a design's notes](img/NotesPanel.png)
+
 ## Features
 
 - **One list of all notes,** sorted A to Z by their first 10 characters (case ignored). Each row shows the note's first line, with ● for a shown note and ○ for a hidden one.

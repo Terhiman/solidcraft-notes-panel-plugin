@@ -1,7 +1,7 @@
 {
   "id": "notes-panel",
   "name": "Notes Manager",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "A docked Notes panel: list, show, hide, add, edit and delete the notes in a design.",
   "capabilities": [
     "commands@0.2",

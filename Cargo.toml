@@ -1,6 +1,6 @@
 [package]
 name = "notes-panel"
-version = "0.2.5"
+version = "0.2.6"
 edition = "2021"
 description = "Notes Manager: a docked Notes panel plugin for SolidCraft"
 license = "MIT OR Apache-2.0"

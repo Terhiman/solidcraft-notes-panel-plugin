@@ -7,7 +7,7 @@ A docked **Notes** panel for [SolidCraft](https://github.com/tangency-labs/solid
 ## Features
 
 - **One list of all notes,** sorted A to Z by their first 10 characters (case ignored). Each row shows the note's first line, with ● for a shown note and ○ for a hidden one.
-- **Click a note** to edit its text in the box below the list. SolidCraft also selects the feature the note points at. When that feature has several faces (a hole, a pocket, a groove), they are all highlighted.
+- **Click a note** to edit its text in the box below the list. SolidCraft also selects the feature the note points at. When that feature has several faces (a hole, a pocket, a groove), they are all highlighted. If the note's anchor isn't on a face, the nearest face is used.
 - **Double-click a note** to show or hide it.
 - **Toolbar:** refresh the list, show or hide every note, add a note, delete the picked note.
 - **Multi-line notes:** a line break shows as ` | ` in the text box. Type ` | ` to start a new line.
@@ -33,7 +33,7 @@ These come from SolidCraft's plugin system, not this plugin:
 - **Panel height.** Plugin panels size to their content, so the panel may not resize vertically.
 - **Row highlight after reinstalling.** SolidCraft remembers the highlighted row. Until SolidCraft restarts, a row may stay highlighted after a reinstall, even though nothing is picked.
 - **Off-centre icons.** SolidCraft leaves room for a label next to each toolbar icon, so the icons sit slightly left of centre.
-- **Notes aren't attached to features.** A note's anchor is a fixed point in the design. Clicking a note selects the face found at that point, so a note whose geometry has moved may select nothing.
+- **Notes aren't attached to features.** A note's anchor is a fixed point in the design. Clicking a note selects the face found at that point. If the geometry under a note changes (a shell, a cut, a moved feature), clicking the note selects the nearest face instead, which may belong to a different feature.
 
 ## Building from source
 

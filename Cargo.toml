@@ -1,0 +1,19 @@
+[package]
+name = "notes-panel"
+version = "0.2.3"
+edition = "2021"
+description = "Notes Manager: a docked Notes panel plugin for SolidCraft"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wit-bindgen = "0.57.1"
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

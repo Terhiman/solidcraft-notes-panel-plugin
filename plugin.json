@@ -1,0 +1,226 @@
+{
+  "id": "notes-panel",
+  "name": "Notes Manager",
+  "version": "0.2.3",
+  "description": "A docked Notes panel: list, show, hide, add, edit and delete the notes in a design.",
+  "capabilities": [
+    "commands@0.2",
+    "ui@0.1",
+    "design@0.1",
+    "user-storage@0.1"
+  ],
+  "runtime": {
+    "module": "plugin.wasm",
+    "entries": [
+      {
+        "name": "open-panel",
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Notes Manager"
+          }
+        ],
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Notes Manager",
+          "description": "Open the Notes panel"
+        }
+      },
+      {
+        "name": "refresh",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "description": "Reload the notes list after a design change"
+        }
+      },
+      {
+        "name": "reload",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "description": "Reload the notes list",
+          "x-solidcraft-icon": "icons/refresh.svg"
+        }
+      },
+      {
+        "name": "select",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "description": "Pick a note to edit and select its feature"
+        }
+      },
+      {
+        "name": "toggle-all",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "description": "Hide every note if any is shown, otherwise show every note",
+          "x-solidcraft-icon": "icons/eye.svg"
+        }
+      },
+      {
+        "name": "toggle-row",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "description": "Show or hide one note"
+        }
+      },
+      {
+        "name": "add",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "description": "Add a note at the selection, or at the origin",
+          "x-solidcraft-icon": "icons/plus.svg"
+        }
+      },
+      {
+        "name": "delete",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "description": "Delete the picked note",
+          "x-solidcraft-icon": "icons/delete.svg"
+        }
+      },
+      {
+        "name": "set-text",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "description": "Change the picked note's text"
+        }
+      }
+    ],
+    "listeners": [
+      {
+        "entry": "refresh",
+        "on": [
+          "design.changed"
+        ]
+      }
+    ],
+    "commands": [
+      "note.list",
+      "note.add",
+      "note.update",
+      "note.delete",
+      "component.list",
+      "select.set",
+      "selection.get",
+      "view.pick",
+      "model.faces"
+    ],
+    "limits": {
+      "fuel": 50000000,
+      "memory_mib": 16,
+      "deadline_ms": 5000
+    },
+    "ui": {
+      "ui_version": 1,
+      "panels": [
+        {
+          "id": "notes",
+          "title": "Notes",
+          "zones": [
+            "bottom",
+            "right",
+            "left"
+          ],
+          "layout": {
+            "root": 0,
+            "nodes": [
+              {
+                "widget": {
+                  "group": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "toolbar": [
+                    {
+                      "label": "​",
+                      "icon": "plugin:notes-panel:icons/refresh.svg:4d1a9fd09264f703",
+                      "entry": "reload"
+                    },
+                    {
+                      "label": "​",
+                      "icon": "plugin:notes-panel:icons/eye.svg:8dd70b5df3cf5854",
+                      "entry": "toggle-all"
+                    },
+                    {
+                      "label": "​",
+                      "icon": "plugin:notes-panel:icons/plus.svg:cbeabe45d52429ef",
+                      "entry": "add"
+                    },
+                    {
+                      "label": "​",
+                      "icon": "plugin:notes-panel:icons/delete.svg:8d728f29747f995f",
+                      "entry": "delete"
+                    }
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/notes",
+                    "row_id": "id",
+                    "columns": [
+                      {
+                        "key": "note",
+                        "label": "Notes",
+                        "unit": null
+                      }
+                    ],
+                    "select": "single",
+                    "on_select": "select",
+                    "on_edit": "toggle-row"
+                  }
+                }
+              },
+              {
+                "widget": {
+                  "text": "Click a note to edit it and select its feature; double-click to show or hide it. \" | \" is a line break."
+                }
+              },
+              {
+                "widget": {
+                  "form": {
+                    "bind": "/sel",
+                    "fields": [
+                      {
+                        "key": "text",
+                        "label": "Text",
+                        "kind": "text",
+                        "choices": [],
+                        "on_change": "set-text"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "widget": {
+                  "text": "​"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "workspaces": []
+    }
+  }
+}

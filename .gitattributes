@@ -1,0 +1,2 @@
+# Keep the icons byte-for-byte: SolidCraft names each one by a hash of its exact text.
+icons/*.svg -text

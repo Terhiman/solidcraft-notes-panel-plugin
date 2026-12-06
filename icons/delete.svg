@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Delete note</title>
+  <path d="M10 18L54 18M24 18L24 11Q24 8 27 8L37 8Q40 8 40 11L40 18M16 25L19 52Q19.5 56 23.5 56L40.5 56Q44.5 56 45 52L48 25M27.5 31L28 46M36.5 31L36 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="7"/>
+</svg>
